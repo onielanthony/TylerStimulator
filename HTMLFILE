@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tyler Stim Accountability Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #fff6fb 0%, #edf3ff 45%, #dfe7f6 100%);
+      color: #1e2230;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(42, 54, 89, 0.18);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #111827;
+      color: white;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: #5f6679;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .score-card {
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: white;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .score-label {
+      font-size: 13px;
+      opacity: 0.75;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .total {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .status {
+      font-size: 14px;
+      opacity: 0.9;
+      min-height: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+      box-shadow: 0 8px 18px rgba(23, 35, 66, 0.08);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .bad {
+      background: linear-gradient(135deg, #ff7a7a, #ff4d6d);
+      color: white;
+    }
+
+    .good {
+      background: linear-gradient(135deg, #7ee7b7, #34d399);
+      color: #083b2b;
+    }
+
+    .chaos {
+      background: linear-gradient(135deg, #c084fc, #8b5cf6);
+      color: white;
+    }
+
+    .reset {
+      background: #eef2f7;
+      color: #2c3447;
+    }
+
+    .section-title {
+      margin: 18px 0 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #697189;
+    }
+
+    .footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e8edf5;
+      font-size: 13px;
+      color: #727b90;
+      line-height: 1.5;
+    }
+
+    .tiny {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #99a1b3;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">Tyler Management Portal</div>
+    <h1>Stim Debt Calculator</h1>
+    <p class="subtitle">A wellness technology platform for tracking how many pushups Tyler owes society.</p>
+
+    <div class="score-card">
+      <div class="score-label">Current Pushup Debt</div>
+      <div class="total" id="pushups">0</div>
+      <div class="status" id="status">Tyler is currently at peace.</div>
+    </div>
+
+    <div class="section-title">Infractions</div>
+    <div class="grid">
+      <button class="bad" onclick="add(1)">📢 Basic ahh stim +1</button>
+      <button class="bad" onclick="add(2)">🫨 Oh boy! +2</button>
+      <button class="bad" onclick="add(5)">🤬 Guttural curse +5</button>
+      <button class="chaos" onclick="add(5)">🤮 Said something grody +5</button>
+      <button class="chaos" onclick="add(7)">💀 Forbidden beta vocalization +7</button>
+      <button class="chaos" onclick="add(10)">🚨 Maximum brain-rot incident +10</button>
+    </div>
+
+    <div class="section-title">Redemption Arc</div>
+    <div class="grid">
+       <button class="good" onclick="add(-1)">😩 Weak ahh actually did a decent pushup −1</button>
+      <button class="good" onclick="add(-1)">🪜 Walked up 1 flight of stairs −1</button>
+      <button class="good" onclick="add(-1)">💧 Drank water like a functioning mammal −1</button>
+      <button class="good" onclick="add(-3)">🧘 Had one normal human moment −3</button>
+      <button class="good" onclick="add(-5)">✨ Locked in and beat the allegations −5</button>
+    </div>
+
+    <div class="section-title">Administrative Action</div>
+    <div class="grid">
+      <button class="reset" onclick="resetTotal()">Reset Tyler to factory settings</button>
+    </div>
+
+    <div class="footer" id="quote">
+      Appeals are not accepted. The council has reviewed the footage.
+    </div>
+    <div class="tiny">Built for local use. Deployed directly to the desktop. Spiritually OSHA-noncompliant.</div>
+  </div>
+
+  <script>
+    let total = 0;
+
+    const statuses = [
+      "Tyler is currently at peace.",
+      "Minor incident. Chat is watching.",
+      "Concerning levels of Tyler activity.",
+      "The pushup debt is now spiritually significant.",
+      "This is no longer a stim. This is an event.",
+      "Authorities have classified this as advanced brain rot.",
+      "Code red. Brain rot has acheived maxium capacity."
+    ];
+
+    const quotes = [
+      "Appeals are not accepted. The council has reviewed the footage.",
+      "Every action has an equal and opposite gym consequence.",
+      "We used to be a country. Now Tyler owes 14 pushups.",
+      "Discipline is temporary. The clip lives forever.",
+      "This calculator is powered by misinformation.",
+      "The grindset was compromised by audible nonsense.",
+      "One more incident and the aura stock market will crash."
+    ];
+
+    function add(value) {
+      total += value;
+      if (total < 0) total = 0;
+      updateDisplay();
+    }
+
+    function resetTotal() {
+      total = 0;
+      updateDisplay();
+      document.getElementById('quote').innerText = 'Tyler has been reset to factory settings. Monitor closely.';
+    }
+
+    function updateDisplay() {
+      document.getElementById('pushups').innerText = total;
+
+      let statusIndex = 0;
+      if (total >= 20) statusIndex = 6;
+      else if (total >= 15) statusIndex = 5;
+      else if (total >= 10) statusIndex = 4;
+      else if (total >= 7) statusIndex = 3;
+      else if (total >= 4) statusIndex = 2;
+      else if (total >= 1) statusIndex = 1;
+
+      document.getElementById('status').innerText = statuses[statusIndex];
+      document.getElementById('quote').innerText = quotes[Math.floor(Math.random() * quotes.length)];
+    }
+  </script>
+</body>
+</html>
